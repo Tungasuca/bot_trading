@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "title": "LinkCharts API Contract",
+  "description": "Contrato versionado de la API local de LinkCharts para paper trading.",
+  "baseUrl": "${LINKCHARTS_URL}",
+  "auth": {
+    "type": "Bearer",
+    "header": "Authorization",
+    "required": false,
+    "envVar": "LINKCHARTS_TOKEN"
+  },
+  "headers": {
+    "X-LinkCharts-Contract": "1",
+    "Accept": "application/json",
+    "Content-Type": "application/json"
+  },
+  "limits": {
+    "maxBodyChars": 20000
+  },
+  "symbolPattern": "^[\\^A-Z0-9&.\\-=]{1,30}$",
+  "symbolPatternFlags": "i",
+  "endpoints": {
+    "GET /api/risk/config": {
+      "description": "Configuración de riesgo y cuenta viva",
+      "requiredFields": ["defaultRiskPercent", "commissionPercent", "slippagePercent", "accountBalance"],
+      "optionalFields": []
+    },
+    "GET /api/account/metrics": {
+      "description": "Métricas de la cuenta",
+      "requiredFields": ["maxDrawdownPercent", "winRate", "balanceHistory"],
+      "optionalFields": []
+    },
+    "GET /api/trading/state": {
+      "description": "Estado de trading: posiciones, órdenes, fills, tradeHistory",
+      "requiredFields": ["positions", "orders", "fills", "tradeHistory"],
+      "optionalFields": []
+    },
+    "POST /api/risk/calculate-position": {
+      "description": "Cálculo de tamaño de posición",
+      "request": {
+        "requiredFields": ["symbol", "entryPrice", "stopLossPrice"],
+        "optionalFields": ["riskPercent", "accountBalance", "stopLoss", "takeProfit"]
+      },
+      "response": {
+        "requiredFields": ["positionSize", "riskAmount", "priceDistance", "recommendedStopLoss"],
+        "optionalFields": []
+      }
+    },
+    "GET /api/indicators/atr": {
+      "description": "ATR (Average True Range)",
+      "requiredFields": ["atr", "bars", "source"],
+      "optionalFields": []
+    },
+    "GET /api/chart": {
+      "description": "Velas OHLCV",
+      "requiredFields": ["meta", "candles", "source"],
+      "optionalFields": ["fallback"],
+      "candleFields": ["time", "open", "high", "low", "close", "volume"],
+      "intervals": ["1m", "5m", "15m", "30m", "60m", "1d", "1wk", "1mo"],
+      "intervalsNote": "1h y 1w son rechazados con 400 por el servidor. 1mo no se usa en el recolector porque su duración es variable (28-31 días). 1wk es válido en el servidor pero no se usa en el recolector."
+    },
+    "GET /api/quotes": {
+      "description": "Cotizaciones de símbolos",
+      "requiredFields": [],
+      "optionalFields": ["symbol", "price", "marketOpen", "dayHigh", "dayLow", "marketTime"]
+    },
+    "GET /api/search": {
+      "description": "Búsqueda de símbolos",
+      "requiredFields": [],
+      "optionalFields": []
+    },
+    "GET /api/providers": {
+      "description": "Proveedores de datos disponibles",
+      "requiredFields": ["providers", "markets"],
+      "optionalFields": []
+    },
+    "GET /api/screener/meta": {
+      "description": "Metadatos del screener",
+      "requiredFields": ["markets", "sectors"],
+      "optionalFields": []
+    },
+    "GET /api/perf": {
+      "description": "Performance de símbolos",
+      "requiredFields": [],
+      "optionalFields": []
+    },
+    "GET /api/userdata": {
+      "description": "Datos de usuario",
+      "requiredFields": ["items"],
+      "optionalFields": []
+    },
+    "PUT /api/risk/config": {
+      "description": "Actualizar configuración de riesgo (al menos un campo; el resto responde 400)",
+      "request": {
+        "requiredFields": [],
+        "optionalFields": ["defaultRiskPercent", "commissionPercent", "slippagePercent", "accountBalance"],
+
+        "atLeastOne": true
+      }
+    },
+    "POST /api/trading/order": {
+      "description": "Colocar orden de trading",
+      "request": {
+        "requiredFields": ["symbol", "side", "type", "quantity", "entryPrice"],
+        "optionalFields": ["stopLossPrice", "takeProfitPrice"]
+      }
+    },
+    "POST /api/trading/tick": {
+      "description": "Enviar tick para disparar SL/TP (time no se usa en el servidor; no depender de él)",
+      "request": {
+        "requiredFields": ["symbol", "price"],
+        "optionalFields": ["high", "low", "time", "stopLoss", "takeProfit"],
+        "constraints": ["low <= high"]
+      }
+    }
+  },
+  "errors": {
+    "400": "Bad Request - solicitud mal formada o campos desconocidos",
+    "404": "Not Found - símbolo o endpoint no encontrado",
+    "422": "Unprocessable Entity - datos válidos pero no procesables",
+    "502": "Bad Gateway - error upstream",
+    "503": "Service Unavailable - servidor no disponible",
+    "504": "Gateway Timeout - tiempo de espera agotado"
+  },
+  "retryableStatuses": [502, 503, 504],
+  "retryableNetwork": true,
+  "maxRetries": 3,
+  "backoffBaseMs": 500
+}

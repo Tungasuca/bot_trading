@@ -1,0 +1,260 @@
+--- VERIFICATION REPORT ---
+Fecha: 2026-11-28
+Total: 113
+Pasados: 113
+Fallidos: 0
+Omitidos: 0
+Cancelados: 0
+--- CONTENIDO POR ARCHIVO ---
+tests/db.test.mjs: 6
+tests/db/dao.test.mjs: 17
+tests/db/migration-0002.test.mjs: 12
+tests/entrypoints/smoke.test.mjs: 12
+tests/linkcharts/client.test.mjs: 47
+tests/linkcharts/collector.test.mjs: 14
+tests/linkcharts/integration.test.mjs: 5
+--- HASH SHA-256 ---
+662644ec9d295603196f42155793435cb424f411840963fb570dad417cb382b3
+--- LISTA DE TESTS (nombre:resultado) ---
+carga: todos los módulos de src/ se importan correctamente:PASS
+claves foráneas y CHECK rechazan datos inválidos:PASS
+cliente: cada método que usa body valida contra el contrato:PASS
+cliente: calculatePosition con campo desconocido falla sin petición:PASS
+cliente: classifyError para error de red:PASS
+cliente: classifyError para HTTP 400 no es reintentable:PASS
+cliente: classifyError para HTTP 502 es reintentable:PASS
+cliente: error de red se reintenta:PASS
+cliente: GET exitoso devuelve datos:PASS
+cliente: GET que excede el timeout: aborta con LinkChartsError (status null) y se reintenta según la política de lecturas:PASS
+cliente: HTTP 400 no se reintenta (fetchCallCount = 1):PASS
+cliente: HTTP 404 no se reintenta:PASS
+cliente: HTTP 422 no se reintenta:PASS
+cliente: HTTP 502 se reintenta y eventualmente falla:PASS
+cliente: HTTP 502 se reintenta y luego tiene éxito:PASS
+cliente: isRetryable para 503/504:PASS
+cliente: omite Authorization header cuando TOKEN está vacío o indefinido:PASS
+cliente: order con campo desconocido falla sin petición:PASS
+cliente: order con stopLoss solo (sin side, type, quantity) falla sin petición:PASS
+cliente: order con TODOS los campos requeridos + stopLoss: 1 falla sin petición:PASS
+cliente: order con TODOS los campos requeridos + takeProfit: 1 falla sin petición:PASS
+cliente: POST de orden (isWrite) nunca se reintenta tras timeout:PASS
+cliente: retryableRead para 502 es true:PASS
+cliente: retryableWrite siempre false:PASS
+cliente: riskConfig con campo desconocido falla sin petición:PASS
+cliente: sin TOKEN configurado no se envía la cabecera Authorization:PASS
+cliente: tick con campo desconocido falla sin petición:PASS
+cliente: token no aparece en logs ni en mensajes de error (400):PASS
+cliente: token no aparece en logs ni en mensajes de error (502):PASS
+cliente: valida símbolo y envía solo Authorization si hay token:PASS
+contrato: assertContract falla con campo faltante:PASS
+contrato: assertContract falla con endpoint desconocido:PASS
+contrato: assertContract pasa con payload válido:PASS
+contrato: claves de request coinciden con validateRequest:PASS
+contrato: loadContract devuelve objeto con versión 1:PASS
+contrato: risk/config acepta SOLO defaultRiskPercent, commissionPercent, slippagePercent, accountBalance:PASS
+contrato: todos los endpoints POST/PUT tienen request con requiredFields y optionalFields:PASS
+DAO: closeTrade es la única función que escribe trades y daily_stats:PASS
+DAO: closeTrade numérico - largo y corto calculados a mano:PASS
+DAO: createRun y closeRun:PASS
+DAO: dedupe reserve y confirm:PASS
+DAO: insertFill y closeTrade escriben trades y daily_stats:PASS
+DAO: kv_state set/get:PASS
+DAO: markDecision actualiza campos:PASS
+DAO: markDecision rechaza claves no permitidas:PASS
+DAO: recordHeartbeat, recordRiskEvent, recordReconciliation:PASS
+DAO: saveConfidence con todos los campos:PASS
+DAO: saveDecision con action='hold' y status='shadow':PASS
+DAO: snapshotAccount y snapshotPositions:PASS
+DAO: test negativo - el escáner detecta una escritura ilegal a trades fuera de closeTrade:PASS
+DAO: un trade de strategy_configs.status='engineering' queda excluido de confianza:PASS
+DAO: upsertCandles, createSimRun, finishSimRun:PASS
+DAO: upsertExternalSource e importExternalSignal:PASS
+DAO: upsertOrder es idempotente por id:PASS
+dedupe_keys es única (idempotencia del envío):PASS
+fills y ticks son append-only:PASS
+integración: cliente contra instancia real - riskConfig:PASS
+integración: detener servidor descartable:PASS
+integración: GET /api/chart devuelve velas con OHLCV:PASS
+integración: iniciar servidor descartable y verificar /api/risk/config:PASS
+integración: POST /api/trading/order rechaza body vacío (400):PASS
+las vistas exponen auditoría, funnel y PnL diario:PASS
+migración 0002: 27 tablas (22 de v1 + 5 nuevas de v2):PASS
+migración 0002: candles_cache tiene columna source:PASS
+migración 0002: decisions acepta status='shadow' y action='hold':PASS
+migración 0002: filas de decisiones conservadas (reconstrucción no borra datos):PASS
+migración 0002: integridad y FK limpias después de aplicar:PASS
+migración 0002: kv_state tiene confidence.bootstrap_block_size:PASS
+migración 0002: strategy_configs tiene status con 'engineering':PASS
+migración 0002: trades tiene columnas nuevas (source, strategy_config_id, sim_run_id, mae, mfe, regime_json):PASS
+migración 0002: trades.source tiene CHECK válido y valor por defecto own_paper:PASS
+migración 0002: triggers append-only de fills y ticks siguen activos:PASS
+migración 0002: user_version pasa de 1 a 2:PASS
+migración 0002: vistas v_trade_audit y v_decision_funnel recreadas:PASS
+recolector: [] (velas vacías) → guarda 0, sin error:PASS
+recolector: descarta velas con valores no finitos o high < low:PASS
+recolector: es idempotente — correr dos veces no duplica:PASS
+recolector: fallback se registra en provenientes_fallback:PASS
+recolector: fuentes distintas → conflicto registrado en result.fuente_inesperada:PASS
+recolector: guarda velas en candles_cache con source='linkcharts:<proveedor>':PASS
+recolector: intervalo inválido falla antes de hacer cualquier petición:PASS
+recolector: margen de cierre CANDLE_CLOSE_GRACE_MS (5000ms) - vela dentro se guarda, fuera no se guarda:PASS
+recolector: misma fuente → actualiza valores con upsertCandles:PASS
+recolector: resiliencia por símbolo — uno falla con 404, otro se guarda:PASS
+recolector: source.id faltante se marca como 'linkcharts:unknown':PASS
+recolector: todas las series fallidoras → resumen con todas fallidas:PASS
+recolector: upsertCandles NO actualiza source en conflicto:PASS
+recolector: vela en curso (time + intervalo > ahora) no se guarda:PASS
+schema v1 se crea, es idempotente y siembra el universo:PASS
+smoke: base temporal no se modifica - verifica sin instancia descartable:PASS
+smoke: caso negativo - conteo de filas aumenta si se escribe a mano:PASS
+smoke: npm run collect — éxito con base temporal y LinkCharts dinámico:PASS
+smoke: npm run collect — éxito con base temporal y LinkCharts simulado:PASS
+smoke: npm run collect — URL inalcanzable → código 1, mensaje claro, sin traza de módulo:PASS
+smoke: npm run db:backup — crea backup válido:PASS
+smoke: npm run db:check — integridad y foreign keys:PASS
+smoke: npm run db:init — crea base y migra a v2:PASS
+smoke: npm run db:stats — muestra estado de la base:PASS
+smoke: npm run export:decisions — exporta decisiones a JSONL:PASS
+v_gate_inputs agrega métricas y trata profitFactor sin pérdidas como NULL:PASS
+validarSymbol: BTC-USD es válido:PASS
+validarSymbol: símbolos válidos son aceptados:PASS
+validateRequest: al menos un campo requerido en PUT /api/risk/config:PASS
+validateRequest: body array lanza error de validación:PASS
+validateRequest: body null lanza error de validación:PASS
+validateRequest: body textoPrimitive lanza error de validación:PASS
+validateRequest: campo desconocido rechazado en PUT /api/risk/config:PASS
+validateRequest: faltan campos requeridos en POST /api/risk/calculate-position:PASS
+validateRequest: faltan campos requeridos en POST /api/trading/order:PASS
+validateRequest: POST /api/trading/tick valida low <= high:PASS
+validateRequest: requeridos en POST /api/risk/calculate-position:PASS
+validateRequest: valida campos requeridos en POST /api/trading/order:PASS
+validateRequest: valida símbolo antes de enviar:PASS
+
+--- RUNTIME OUTPUT ---
+✔ schema v1 se crea, es idempotente y siembra el universo (69.505551ms)
+✔ claves foráneas y CHECK rechazan datos inválidos (60.856279ms)
+✔ fills y ticks son append-only (25.630285ms)
+✔ las vistas exponen auditoría, funnel y PnL diario (27.854796ms)
+✔ dedupe_keys es única (idempotencia del envío) (47.548949ms)
+✔ v_gate_inputs agrega métricas y trata profitFactor sin pérdidas como NULL (22.795017ms)
+✔ DAO: createRun y closeRun (40.286932ms)
+✔ DAO: saveDecision con action='hold' y status='shadow' (29.951206ms)
+✔ DAO: markDecision actualiza campos (32.72875ms)
+✔ DAO: markDecision rechaza claves no permitidas (38.348018ms)
+✔ DAO: upsertOrder es idempotente por id (28.440056ms)
+✔ DAO: insertFill y closeTrade escriben trades y daily_stats (25.091563ms)
+✔ DAO: closeTrade numérico - largo y corto calculados a mano (22.950979ms)
+✔ DAO: closeTrade es la única función que escribe trades y daily_stats (25.623929ms)
+✔ DAO: test negativo - el escáner detecta una escritura ilegal a trades fuera de closeTrade (1.992122ms)
+✔ DAO: un trade de strategy_configs.status='engineering' queda excluido de confianza (22.609753ms)
+✔ DAO: dedupe reserve y confirm (21.993275ms)
+✔ DAO: kv_state set/get (21.556088ms)
+✔ DAO: snapshotAccount y snapshotPositions (21.739475ms)
+✔ DAO: recordHeartbeat, recordRiskEvent, recordReconciliation (21.4272ms)
+✔ DAO: upsertCandles, createSimRun, finishSimRun (21.834467ms)
+✔ DAO: upsertExternalSource e importExternalSignal (21.389004ms)
+✔ DAO: saveConfidence con todos los campos (22.539606ms)
+✔ migración 0002: user_version pasa de 1 a 2 (46.476966ms)
+✔ migración 0002: integridad y FK limpias después de aplicar (33.795028ms)
+✔ migración 0002: 27 tablas (22 de v1 + 5 nuevas de v2) (35.896539ms)
+✔ migración 0002: vistas v_trade_audit y v_decision_funnel recreadas (43.57449ms)
+✔ migración 0002: triggers append-only de fills y ticks siguen activos (39.480217ms)
+✔ migración 0002: trades tiene columnas nuevas (source, strategy_config_id, sim_run_id, mae, mfe, regime_json) (29.306011ms)
+✔ migración 0002: trades.source tiene CHECK válido y valor por defecto own_paper (39.222931ms)
+✔ migración 0002: strategy_configs tiene status con 'engineering' (32.645792ms)
+✔ migración 0002: decisions acepta status='shadow' y action='hold' (36.09354ms)
+✔ migración 0002: candles_cache tiene columna source (34.895872ms)
+✔ migración 0002: kv_state tiene confidence.bootstrap_block_size (41.050472ms)
+✔ migración 0002: filas de decisiones conservadas (reconstrucción no borra datos) (30.264814ms)
+[LC] LinkCharts running at http://localhost:40051
+Keep this window open while you use LinkCharts. Close it (or press Ctrl+C) to stop.
+✔ smoke: npm run collect — éxito con base temporal y LinkCharts dinámico (7292.71947ms)
+[LC] LinkCharts running at http://localhost:38789
+[LC] Keep this window open while you use LinkCharts. Close it (or press Ctrl+C) to stop.
+✔ smoke: npm run collect — éxito con base temporal y LinkCharts simulado (7266.424142ms)
+✔ smoke: npm run collect — URL inalcanzable → código 1, mensaje claro, sin traza de módulo (14186.284643ms)
+✔ smoke: npm run db:init — crea base y migra a v2 (228.188027ms)
+✔ smoke: npm run db:stats — muestra estado de la base (436.036938ms)
+✔ smoke: npm run db:check — integridad y foreign keys (435.451745ms)
+✔ smoke: npm run db:backup — crea backup válido (432.271861ms)
+✔ smoke: npm run export:decisions — exporta decisiones a JSONL (422.268736ms)
+✔ smoke: base temporal no se modifica - verifica sin instancia descartable (8.992273ms)
+✔ smoke: caso negativo - conteo de filas aumenta si se escribe a mano (3.973912ms)
+✔ contrato: risk/config acepta SOLO defaultRiskPercent, commissionPercent, slippagePercent, accountBalance (2.968061ms)
+✔ carga: todos los módulos de src/ se importan correctamente (5.129621ms)
+✔ cliente: classifyError para error de red (7.749421ms)
+✔ cliente: classifyError para HTTP 400 no es reintentable (1.393176ms)
+✔ cliente: classifyError para HTTP 502 es reintentable (0.441047ms)
+✔ cliente: isRetryable para 503/504 (0.201803ms)
+✔ cliente: retryableWrite siempre false (0.351618ms)
+✔ cliente: retryableRead para 502 es true (0.347028ms)
+✔ cliente: GET exitoso devuelve datos (114.579775ms)
+✔ cliente: HTTP 400 no se reintenta (fetchCallCount = 1) (4.286902ms)
+✔ cliente: HTTP 404 no se reintenta (14.662507ms)
+✔ cliente: HTTP 422 no se reintenta (7.778401ms)
+✔ cliente: HTTP 502 se reintenta y eventualmente falla (26.407099ms)
+✔ cliente: HTTP 502 se reintenta y luego tiene éxito (22.930875ms)
+✔ cliente: error de red se reintenta (11.066386ms)
+✔ cliente: POST de orden (isWrite) nunca se reintenta tras timeout (9.116867ms)
+✔ cliente: GET que excede el timeout: aborta con LinkChartsError (status null) y se reintenta según la política de lecturas (1.586707ms)
+✔ cliente: sin TOKEN configurado no se envía la cabecera Authorization (2.178007ms)
+✔ cliente: token no aparece en logs ni en mensajes de error (400) (2.947606ms)
+✔ cliente: token no aparece en logs ni en mensajes de error (502) (4.774864ms)
+✔ contrato: assertContract pasa con payload válido (0.379748ms)
+✔ contrato: assertContract falla con campo faltante (0.709954ms)
+✔ contrato: assertContract falla con endpoint desconocido (0.257278ms)
+✔ contrato: loadContract devuelve objeto con versión 1 (0.199507ms)
+✔ validarSymbol: BTC-USD es válido (0.829892ms)
+✔ validarSymbol: símbolos válidos son aceptados (0.784414ms)
+✔ validateRequest: valida campos requeridos en POST /api/trading/order (1.677121ms)
+✔ validateRequest: faltan campos requeridos en POST /api/trading/order (0.364768ms)
+✔ validateRequest: campo desconocido rechazado en PUT /api/risk/config (0.269087ms)
+✔ validateRequest: al menos un campo requerido en PUT /api/risk/config (3.483806ms)
+✔ validateRequest: valida símbolo antes de enviar (0.397609ms)
+✔ validateRequest: POST /api/trading/tick valida low <= high (1.313713ms)
+✔ validateRequest: requeridos en POST /api/risk/calculate-position (0.321206ms)
+✔ validateRequest: faltan campos requeridos en POST /api/risk/calculate-position (0.407185ms)
+✔ cliente: valida símbolo y envía solo Authorization si hay token (0.596918ms)
+✔ cliente: cada método que usa body valida contra el contrato (1.710042ms)
+✔ cliente: order con stopLoss solo (sin side, type, quantity) falla sin petición (0.476312ms)
+✔ cliente: order con TODOS los campos requeridos + stopLoss: 1 falla sin petición (0.606759ms)
+✔ cliente: order con TODOS los campos requeridos + takeProfit: 1 falla sin petición (0.401268ms)
+✔ cliente: omite Authorization header cuando TOKEN está vacío o indefinido (0.712858ms)
+✔ contrato: todos los endpoints POST/PUT tienen request con requiredFields y optionalFields (0.440702ms)
+✔ contrato: claves de request coinciden con validateRequest (0.360267ms)
+✔ validateRequest: body null lanza error de validación (0.308583ms)
+✔ validateRequest: body array lanza error de validación (0.246969ms)
+✔ validateRequest: body textoPrimitive lanza error de validación (0.232626ms)
+✔ cliente: order con campo desconocido falla sin petición (0.432649ms)
+✔ cliente: tick con campo desconocido falla sin petición (0.378716ms)
+✔ cliente: calculatePosition con campo desconocido falla sin petición (0.405562ms)
+✔ cliente: riskConfig con campo desconocido falla sin petición (0.32285ms)
+✔ recolector: guarda velas en candles_cache con source='linkcharts:<proveedor>' (46.481172ms)
+✔ recolector: es idempotente — correr dos veces no duplica (29.341157ms)
+✔ recolector: resiliencia por símbolo — uno falla con 404, otro se guarda (26.428507ms)
+✔ recolector: intervalo inválido falla antes de hacer cualquier petición (48.263595ms)
+✔ recolector: descarta velas con valores no finitos o high < low (72.007974ms)
+✔ recolector: vela en curso (time + intervalo > ahora) no se guarda (58.062406ms)
+✔ recolector: margen de cierre CANDLE_CLOSE_GRACE_MS (5000ms) - vela dentro se guarda, fuera no se guarda (21.466119ms)
+✔ recolector: fallback se registra en provenientes_fallback (21.381674ms)
+✔ recolector: source.id faltante se marca como 'linkcharts:unknown' (21.930972ms)
+✔ recolector: upsertCandles NO actualiza source en conflicto (21.409749ms)
+✔ recolector: todas las series fallidoras → resumen con todas fallidas (22.796406ms)
+✔ recolector: misma fuente → actualiza valores con upsertCandles (28.811117ms)
+✔ recolector: fuentes distintas → conflicto registrado en result.fuente_inesperada (21.361353ms)
+✔ recolector: [] (velas vacías) → guarda 0, sin error (21.499037ms)
+[LC] LinkCharts running at http://localhost:46343
+[LC] Keep this window open while you use LinkCharts. Close it (or press Ctrl+C) to stop.
+✔ integración: iniciar servidor descartable y verificar /api/risk/config (724.961ms)
+✔ integración: GET /api/chart devuelve velas con OHLCV (3800.188752ms)
+✔ integración: POST /api/trading/order rechaza body vacío (400) (8.519525ms)
+✔ integración: cliente contra instancia real - riskConfig (4.816184ms)
+✔ integración: detener servidor descartable (0.647155ms)
+ℹ tests 113
+ℹ suites 0
+ℹ pass 113
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31339.949591

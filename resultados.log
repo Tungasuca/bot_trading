@@ -1,0 +1,378 @@
+
+===== 1. MATIC-USD: rango y fuente =====
+
+> bot-training@0.1.0 db:sql
+> node scripts/db.mjs sql SELECT symbol, interval, source, COUNT(*) AS velas, datetime(MIN(time),'unixepoch') AS desde, datetime(MAX(time),'unixepoch') AS hasta FROM candles_cache WHERE symbol='MATIC-USD' GROUP BY symbol, interval, source
+
+[
+  {
+    "symbol": "MATIC-USD",
+    "interval": "1d",
+    "source": "linkcharts:binance",
+    "velas": 1000,
+    "desde": "2021-12-16 00:00:00",
+    "hasta": "2024-09-10 00:00:00"
+  },
+  {
+    "symbol": "MATIC-USD",
+    "interval": "60m",
+    "source": "linkcharts:binance",
+    "velas": 1000,
+    "desde": "2024-07-30 11:00:00",
+    "hasta": "2024-09-10 02:00:00"
+  }
+]
+Código de salida: 0
+
+===== 2. Frescura de todas las series =====
+
+> bot-training@0.1.0 db:sql
+> node scripts/db.mjs sql SELECT symbol, interval, datetime(MAX(time),'unixepoch') AS hasta FROM candles_cache GROUP BY symbol, interval ORDER BY hasta, symbol
+
+[
+  {
+    "symbol": "MATIC-USD",
+    "interval": "1d",
+    "hasta": "2024-09-10 00:00:00"
+  },
+  {
+    "symbol": "MATIC-USD",
+    "interval": "60m",
+    "hasta": "2024-09-10 02:00:00"
+  },
+  {
+    "symbol": "ADA-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "ATOM-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "AVAX-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "BNB-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "BTC-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "DOGE-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "DOT-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "ETH-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "LINK-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "LTC-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "NEAR-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "SOL-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "TRX-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "XRP-USD",
+    "interval": "1d",
+    "hasta": "2026-11-27 00:00:00"
+  },
+  {
+    "symbol": "ADA-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "ATOM-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "AVAX-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "BNB-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "BTC-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "DOGE-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "DOT-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "ETH-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "LINK-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "LTC-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "NEAR-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "SOL-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "TRX-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  },
+  {
+    "symbol": "XRP-USD",
+    "interval": "60m",
+    "hasta": "2026-11-28 13:00:00"
+  }
+]
+Código de salida: 0
+
+===== 3. Huecos en todas las series =====
+
+> bot-training@0.1.0 db:sql
+> node scripts/db.mjs sql SELECT symbol, interval, COUNT(*) AS velas, CASE interval WHEN '60m' THEN (MAX(time)-MIN(time))/3600+1 WHEN '1d' THEN (MAX(time)-MIN(time))/86400+1 END AS esperadas FROM candles_cache GROUP BY symbol, interval
+
+[
+  {
+    "symbol": "ADA-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "ADA-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "ATOM-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "ATOM-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "AVAX-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "AVAX-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "BNB-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "BNB-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "BTC-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "BTC-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "DOGE-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "DOGE-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "DOT-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "DOT-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "ETH-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "ETH-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "LINK-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "LINK-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "LTC-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "LTC-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "MATIC-USD",
+    "interval": "1d",
+    "velas": 1000,
+    "esperadas": 1000
+  },
+  {
+    "symbol": "MATIC-USD",
+    "interval": "60m",
+    "velas": 1000,
+    "esperadas": 1000
+  },
+  {
+    "symbol": "NEAR-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "NEAR-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "SOL-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "SOL-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "TRX-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "TRX-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "XRP-USD",
+    "interval": "1d",
+    "velas": 999,
+    "esperadas": 999
+  },
+  {
+    "symbol": "XRP-USD",
+    "interval": "60m",
+    "velas": 999,
+    "esperadas": 999
+  }
+]
+Código de salida: 0
+
+===== 4. POL-USD en LinkCharts =====
+HTTP 200
+fuente: binance velas: 807 primera: 2024-09-13T00:00:00.000Z ultima: 2026-11-28T00:00:00.000Z
+Código de salida: 0

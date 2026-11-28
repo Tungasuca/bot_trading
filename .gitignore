@@ -1,0 +1,9 @@
+node_modules/
+.env
+
+# Base local: no versionar datos de operación
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/backup-*.db
+data/decisions.jsonl

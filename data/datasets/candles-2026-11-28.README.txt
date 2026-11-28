@@ -1,0 +1,5 @@
+Dataset de velas congelado el 2026-11-28 (backup 15-24-58, hora UTC)
+Fuente: linkcharts:binance. Solo velas cerradas, sin huecos.
+31791 velas, 16 símbolos: 14 vivos + POL-USD + MATIC-USD (congelado, última vela 2024-09-10).
+Intervalos: 60m (~41 días) y 1d (hasta ~2,7 años; POL desde 2024-09-13).
+sha256: ver candles-2026-11-28.sha256

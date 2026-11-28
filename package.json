@@ -1,0 +1,22 @@
+{
+  "name": "bot-training",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot de paper trading sobre la API de LinkCharts: cliente, señales, riesgo, ejecución y base local de auditoría.",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "db:init": "node db/init.mjs",
+    "db:stats": "node scripts/db.mjs stats",
+    "db:check": "node scripts/db.mjs check",
+    "db:backup": "node scripts/db.mjs backup",
+    "db:sql": "node scripts/db.mjs sql",
+    "export:decisions": "node scripts/db.mjs export-decisions",
+    "test": "node --test",
+    "test:db": "node --test tests/db.test.mjs",
+    "collect": "node src/collect-candles.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
